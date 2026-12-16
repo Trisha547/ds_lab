@@ -1,0 +1,19 @@
+char** buildArray(int* target, int targetSize, int n, int* returnSize) {
+    char** ans = malloc(2 * n * sizeof(char*));
+    int k = 0, j = 0;
+
+    for (int i = 1; i <= n && j < targetSize; i++) {
+        ans[k] = malloc(5);
+        strcpy(ans[k++], "Push");
+
+        if (i == target[j]) {
+            j++;
+        } else {
+            ans[k] = malloc(5);
+            strcpy(ans[k++], "Pop");
+        }
+    }
+
+    *returnSize = k;
+    return ans;
+}
